@@ -39,8 +39,6 @@
             DAVEA Academy oferă diplome de participare și certificate de finalizare destinate exclusiv
             dezvoltării personale și construirii portofoliului individual. Aceste documente nu sunt
             acreditate de Ministerul Educației și nu reprezintă calificări profesionale oficiale.
-            Utilizatorii înțeleg și acceptă că diplomele emise au caracter informativ și nu pot fi
-            utilizate pentru obținerea unor drepturi profesionale sau recunoașteri oficiale.
           </p>
         </section>
 
@@ -74,24 +72,25 @@
           </p>
         </section>
 
-        <!-- 7 - NOU -->
+        <!-- 7 - ACTUALIZAT COMPLET -->
         <section>
           <h2 class="text-2xl font-semibold text-purple-700 mb-3">7. Plăți și facturare</h2>
+
           <p class="text-gray-700 leading-relaxed">
-            Accesul la cursurile DAVEA Academy se realizează exclusiv pe baza plății efectuate prin
-            transfer bancar. Utilizatorul este responsabil pentru introducerea corectă a datelor de
-            plată, inclusiv numele complet, numele cursului ales și suma corespunzătoare.
+            Accesul la cursurile DAVEA Academy se realizează exclusiv pe baza plății efectuate cu
+            <strong>card bancar</strong>. Toate plățile sunt procesate în siguranță prin Stripe,
+            un procesator certificat internațional, utilizat de milioane de companii la nivel global.
           </p>
 
           <p class="text-gray-700 leading-relaxed mt-3">
-            Plata se consideră finalizată în momentul în care suma este vizibilă în contul bancar al
-            beneficiarului. DAVEA Academy nu procesează plăți prin card, Stripe, PayPal sau alți
-            procesatori terți.
+            Tranzacția este securizată, iar plata este confirmată instant. Accesul la curs este activat
+            automat imediat după finalizarea plății, fără a fi necesare dovezi, emailuri sau verificări
+            manuale.
           </p>
 
           <p class="text-gray-700 leading-relaxed mt-3">
-            După confirmarea plății, accesul la curs este activat manual în termen de maximum 24 de
-            ore.
+            Utilizatorul este responsabil pentru introducerea corectă a datelor necesare plății.
+            DAVEA Academy nu procesează plăți prin PayPal, transfer bancar sau alte metode alternative.
           </p>
         </section>
 

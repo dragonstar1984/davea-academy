@@ -12,6 +12,7 @@ use App\Http\Controllers\StudentLessonController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\PublicLessonController;
+use App\Http\Controllers\StripeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,6 +52,25 @@ Route::get('/cursuri/{course:slug}', [CourseController::class, 'showPublic'])->n
 
 /*
 |--------------------------------------------------------------------------
+| STRIPE CHECKOUT ROUTES
+|--------------------------------------------------------------------------
+*/
+Route::post('/checkout/{course}', [StripeController::class, 'createCheckoutSession'])
+    ->middleware(['auth'])
+    ->name('checkout.start');
+
+Route::get('/checkout/success', [StripeController::class, 'checkoutSuccess'])
+    ->name('checkout.success');
+
+Route::get('/checkout/cancel', [StripeController::class, 'checkoutCancel'])
+    ->name('checkout.cancel');
+
+Route::post('/stripe/webhook', [StripeController::class, 'handleWebhook'])
+    ->withoutMiddleware([VerifyCsrfToken::class])
+    ->name('stripe.webhook');
+
+/*
+|--------------------------------------------------------------------------
 | LECȚII GRATUITE
 |--------------------------------------------------------------------------
 */
@@ -66,10 +86,7 @@ Route::get('/dashboard', function () {
 
     if (auth()->user()->role === 'admin') {
         return inertia('Admin/Dashboard', [
-            // 🔥 FIX CRITIC: încărcăm module + lecții
             'courses' => \App\Models\Course::with('modules.lessons')->get(),
-
-            // 🔥 Dashboard.vue folosește asta
             'users'   => \App\Models\User::count(),
         ]);
     }
@@ -189,6 +206,21 @@ Route::get('/images/{filename}', function ($filename) {
     }
 
     return response()->file($path);
+});
+
+/*
+|--------------------------------------------------------------------------
+| TEST — verificăm dacă userul este înscris în curs
+|--------------------------------------------------------------------------
+*/
+Route::get('/test-enroll', function () {
+    $user = auth()->user();
+
+    if (!$user) {
+        return 'Nu ești logat.';
+    }
+
+    return $user->courses()->pluck('course_id');
 });
 
 /*

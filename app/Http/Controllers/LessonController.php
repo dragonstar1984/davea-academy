@@ -134,10 +134,24 @@ class LessonController extends Controller
             ? asset('storage/' . $lesson->content_path)
             : null;
 
-        return Inertia::render('Lesson', [
-            'lesson'  => $lesson,
-            'fileUrl' => $fileUrl,
-            'backUrl' => url()->previous(), // ← adăugat exact cum ai cerut
+        $course = $lesson->module->course;
+        $user = auth()->user();
+
+        // User înscris?
+        $isEnrolled = $user
+            ? $user->courses()->where('course_id', $course->id)->exists()
+            : false;
+
+        // Acces premium = lecție gratuită OR user înscris
+        $hasAccess = $lesson->is_free || $isEnrolled;
+
+        return Inertia::render('Student/Lessons/Show', [
+            'course'     => $course,
+            'lesson'     => $lesson,
+            'fileUrl'    => $fileUrl,
+            'hasAccess'  => $hasAccess,
+            'isEnrolled' => $isEnrolled,
+            'backUrl'    => url()->previous(),
         ]);
     }
 }

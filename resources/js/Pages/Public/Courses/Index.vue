@@ -45,7 +45,7 @@ defineProps({
             <!-- IMAGINE STATICĂ GLOBALĂ -->
             <div class="relative h-56 overflow-hidden">
               <img
-                :src="`/courses/course${index + 1}.jpg`"
+                :src="`/courses/course${course.id}.jpg`"
                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>

@@ -1,4 +1,4 @@
-SELECT promo_percent, promo_limit, promo_expires_at FROM courses;<?php
+<?php
 
 namespace App\Http\Controllers;
 
@@ -45,17 +45,35 @@ class CourseController extends Controller
             'category'
         ]);
 
-        $isEnrolled = auth()->check()
-            ? auth()->user()->courses->contains($course->id)
+        $user = auth()->user();
+
+        // User înscris?
+        $isEnrolled = $user
+            ? $user->courses()->where('course_id', $course->id)->exists()
             : false;
+
+        // 🔥 FIX LOGICĂ ACCES PREMIUM
+        // Acces premium = user înscris SAU curs gratuit
+        $hasAccess = $isEnrolled || $course->price == 0;
 
         return Inertia::render('Public/Courses/Show', [
             'course' => [
                 ...$course->toArray(),
+
+                // Promo
                 'discounted_price' => $course->discounted_price,
                 'is_promo_active' => $course->is_promo_active,
             ],
-            'isEnrolled' => $isEnrolled
+
+            // Flags reale
+            'isEnrolled' => $isEnrolled,
+            'hasAccess' => $hasAccess,
+
+            // Alte props
+            'isLogged' => auth()->check(),
+            'canBuy' => !$isEnrolled && $course->price > 0,
+            'price' => $course->price,
+            'finalPrice' => $course->discounted_price ?? $course->price,
         ]);
     }
 
@@ -86,7 +104,6 @@ class CourseController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 
-        // 🔥 Trimitem și câmpurile promo
         $courses->getCollection()->transform(function ($course) {
             return [
                 'id' => $course->id,
@@ -97,7 +114,6 @@ class CourseController extends Controller
                 'status' => $course->status,
                 'image' => $course->image,
 
-                // Promo
                 'promo_percent' => $course->promo_percent,
                 'promo_limit' => $course->promo_limit,
                 'promo_used' => $course->promo_used,
@@ -131,7 +147,6 @@ class CourseController extends Controller
             'image'       => 'nullable|image|max:2048',
             'status'      => 'required|string',
 
-            // PROMO (numeric, nu integer!)
             'promo_percent'     => 'nullable|numeric|min:1|max:100',
             'promo_limit'       => 'nullable|numeric|min:1',
             'promo_expires_at'  => 'nullable|date',
@@ -181,7 +196,6 @@ class CourseController extends Controller
             'image'       => 'nullable|image|max:2048',
             'status'      => 'required|string',
 
-            // PROMO (numeric, nu integer!)
             'promo_percent'     => 'nullable|numeric|min:1|max:100',
             'promo_limit'       => 'nullable|numeric|min:1',
             'promo_expires_at'  => 'nullable|date',

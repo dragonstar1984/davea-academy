@@ -28,29 +28,35 @@ class StudentCourseController extends Controller
      */
     public function show(Course $course)
     {
-        // verificăm dacă studentul are acces
-        $hasAccess = auth()->user()
-            ->courses()
-            ->where('course_id', $course->id)
-            ->exists();
+        $user = auth()->user();
 
-        if (!$hasAccess) {
+        // Verificăm dacă studentul este înscris (are înregistrare în pivotul course_user)
+        $isEnrolled = $user->courses()->where('course_id', $course->id)->exists();
+        $isAdmin = $user->role === 'admin';
+
+        // Dacă nu e înscris și nu e admin, nu are acces
+        if (!$isEnrolled && !$isAdmin) {
             abort(403, 'Nu ai acces la acest curs.');
         }
 
-        // încărcăm modulele și lecțiile
+        // Încărcăm modulele și lecțiile
         $course->load([
             'modules.lessons' => fn($q) => $q->orderBy('order')
         ]);
 
-        // încărcăm progresul studentului pentru acest curs
-        $progress = Progress::where('user_id', auth()->id())
+        // Încărcăm progresul studentului pentru acest curs
+        $progress = Progress::where('user_id', $user->id)
             ->where('course_id', $course->id)
             ->pluck('is_completed', 'lesson_id');
 
+        // 🔥 FIX FINAL — Studentul are acces dacă a trecut de verificarea de mai sus
+        $hasAccess = true;
+
         return Inertia::render('Student/Courses/Show', [
-            'course'   => $course,
-            'progress' => $progress, // <--- ADĂUGAT
+            'course'     => $course,
+            'progress'   => $progress,
+            'isEnrolled' => $isEnrolled,
+            'hasAccess'  => $hasAccess,   // <--- AICI era problema
         ]);
     }
 }

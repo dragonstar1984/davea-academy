@@ -33,11 +33,11 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
             </div>
           </div>
 
-          <!-- Telefon -->
+          <!-- Telefon / WhatsApp -->
           <div class="flex items-start gap-4">
             <img src="/images/contact/telefon.png" class="w-12 h-12" />
             <div>
-              <h3 class="text-xl font-semibold">Telefon</h3>
+              <h3 class="text-xl font-semibold">Telefon / WhatsApp</h3>
               <a href="tel:+40726600483" class="text-indigo-600 hover:underline text-lg">
                 +40 726 600 483
               </a>

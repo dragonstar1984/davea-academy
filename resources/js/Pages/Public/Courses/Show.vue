@@ -5,12 +5,15 @@ import { computed } from 'vue'
 
 const props = defineProps({
   course: Object,
-  isEnrolled: Boolean
+  isEnrolled: Boolean,
+  hasAccess: Boolean
 })
 
-/* -------------------------------------------------------
-   COUNTDOWN PROMO
-------------------------------------------------------- */
+/*
+  🔥 FIX FINAL: acces premium stabil, bazat pe backend
+*/
+const access = computed(() => props.hasAccess)
+
 const countdown = computed(() => {
   if (!props.course.promo_expires_at) return null
 
@@ -34,7 +37,6 @@ const countdown = computed(() => {
     <!-- HERO PREMIUM -->
     <section class="py-28 bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-800 text-white text-center px-6 relative">
 
-      <!-- BADGE PROMO -->
       <div
         v-if="course.is_promo_active"
         class="absolute top-6 right-6 bg-red-600 text-white px-6 py-2 rounded-full text-lg font-bold shadow-xl"
@@ -44,6 +46,7 @@ const countdown = computed(() => {
 
       <h1 class="text-5xl md:text-6xl font-extrabold mb-6">{{ course.title }}</h1>
 
+      <!-- DESCRIERE -->
       <p class="text-xl opacity-90 max-w-3xl mx-auto leading-relaxed">
         {{ course.description }}
       </p>
@@ -54,10 +57,9 @@ const countdown = computed(() => {
     <section class="py-28 bg-gray-50">
       <div class="max-w-5xl mx-auto bg-white shadow-2xl rounded-2xl p-12">
 
-        <!-- CTA BOX PREMIUM (FĂRĂ BUTON DE CUMPĂRARE) -->
+        <!-- CTA BOX PREMIUM -->
         <div class="mb-16 w-full max-w-3xl mx-auto bg-indigo-50 border border-indigo-200 rounded-2xl p-10 shadow-lg">
 
-          <!-- PREȚ -->
           <div class="text-center mb-6">
             <template v-if="course.is_promo_active">
               <p class="text-gray-400 line-through text-2xl">
@@ -75,19 +77,23 @@ const countdown = computed(() => {
             </template>
           </div>
 
-          <!-- TEXT INFORMATIV -->
-          <p class="text-center text-gray-700 text-lg leading-relaxed">
-            Pentru a achiziționa acest curs, te rugăm să consulți secțiunea
-            <strong>„Plată & Instrucțiuni bancare”</strong> din pagina
-            <strong>„Cum funcționează”</strong>.
-          </p>
+          <div class="text-center mt-8">
+            <form :action="route('checkout.start', course.id)" method="POST">
+              <input type="hidden" name="_token" :value="$page.props.csrf_token" />
 
-          <!-- COUNTDOWN -->
+              <button
+                type="submit"
+                class="px-6 py-3 bg-yellow-600 text-white text-xl rounded-lg shadow hover:bg-yellow-700 transition"
+              >
+                Cumpără cursul
+              </button>
+            </form>
+          </div>
+
           <p v-if="course.is_promo_active && countdown" class="text-center text-lg text-indigo-600 mt-4">
             Oferta expiră în: <strong>{{ countdown }}</strong>
           </p>
 
-          <!-- PROGRES PROMO -->
           <p v-if="course.is_promo_active && course.promo_limit" class="text-center text-sm text-gray-600 mt-2">
             Folosite: {{ course.promo_used }} / {{ course.promo_limit }}
           </p>
@@ -105,7 +111,6 @@ const countdown = computed(() => {
             class="bg-gray-50 border border-gray-200 rounded-2xl p-10 shadow-sm"
           >
 
-            <!-- TITLU MODUL -->
             <div class="flex items-center gap-4 mb-6">
               <div class="w-12 h-12 flex items-center justify-center bg-indigo-100 text-indigo-700 rounded-xl font-bold text-xl shadow">
                 {{ module.order ?? 'M' }}
@@ -113,7 +118,6 @@ const countdown = computed(() => {
               <h3 class="text-2xl font-semibold">{{ module.title }}</h3>
             </div>
 
-            <!-- LISTĂ LECȚII -->
             <ul class="space-y-4">
 
               <li
@@ -122,10 +126,8 @@ const countdown = computed(() => {
                 class="flex items-center justify-between bg-white p-5 rounded-xl shadow-sm border border-gray-100"
               >
 
-                <!-- TITLU LECȚIE -->
                 <div class="flex items-center gap-3">
 
-                  <!-- ICON -->
                   <div class="w-10 h-10 flex items-center justify-center bg-gray-100 rounded-lg text-gray-500">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
                          viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -134,7 +136,6 @@ const countdown = computed(() => {
                     </svg>
                   </div>
 
-                  <!-- LINK LOGIC -->
                   <div>
 
                     <!-- Lecție gratuită -->
@@ -148,7 +149,7 @@ const countdown = computed(() => {
 
                     <!-- Lecție premium cu acces -->
                     <Link
-                      v-else-if="isEnrolled"
+                      v-else-if="access"
                       :href="route('student.lessons.show', { course: course.id, lesson: lesson.id })"
                       class="text-indigo-700 font-semibold hover:underline"
                     >
@@ -167,7 +168,6 @@ const countdown = computed(() => {
 
                 </div>
 
-                <!-- BADGE-URI PREMIUM -->
                 <div>
                   <span
                     v-if="lesson.is_free"
@@ -177,7 +177,7 @@ const countdown = computed(() => {
                   </span>
 
                   <span
-                    v-else-if="isEnrolled"
+                    v-else-if="access"
                     class="px-4 py-1 bg-indigo-100 text-indigo-700 rounded-full font-semibold text-sm"
                   >
                     Premium ✔

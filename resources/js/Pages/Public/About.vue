@@ -9,7 +9,9 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
     <section class="py-28 bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-800 text-white text-center px-6">
       <h1 class="text-5xl md:text-6xl font-extrabold mb-6">Despre DAVEA Academy</h1>
       <p class="text-xl opacity-90 max-w-3xl mx-auto leading-relaxed">
-        O academie modernă dedicată celor care aspiră la excelență în programare. Educație premium, structurată, clară și orientată spre rezultate reale.
+        O academie modernă dedicată celor care aspiră la excelență în programare. 
+        Educație premium, structurată, clară și orientată spre rezultate reale. 
+        Acces instant la cursuri după plata cu card bancar, procesată în siguranță printr-un sistem certificat internațional.
       </p>
     </section>
 
@@ -28,8 +30,9 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
           </p>
 
           <p class="text-gray-700 text-lg leading-relaxed mt-6">
-            Scopul nostru este să oferim o experiență educațională completă, elegantă și eficientă,
-            astfel încât fiecare cursant să poată progresa în ritmul său și să își construiască o carieră solidă în IT.
+            Platforma noastră oferă acces instant la cursuri imediat după plata cu card bancar,
+            procesată în siguranță prin Stripe — unul dintre cele mai sigure și rapide sisteme de plăți online.
+            Astfel, cursanții pot începe studiul imediat, fără timp de așteptare și fără verificări manuale.
           </p>
         </div>
 
@@ -72,7 +75,8 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
             <img src="/icons/value-access.png" class="w-20 mx-auto mb-6" />
             <h3 class="text-2xl font-semibold mb-4">Accesibilitate</h3>
             <p class="text-gray-600">
-              Oricine poate învăța programare dacă are resursele potrivite și o structură bine gândită.
+              Acces instant la cursuri după plata cu card bancar, fără proceduri complicate și fără întârzieri.
+              Educația premium trebuie să fie rapidă, clară și la îndemâna tuturor.
             </p>
           </div>
 
@@ -97,8 +101,9 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
           </p>
 
           <p class="text-gray-700 text-lg leading-relaxed mt-6">
-            Suntem dedicați excelenței și credem că fiecare cursant merită o experiență educațională de top,
-            construită cu profesionalism și pasiune.
+            Toate cursurile pot fi achiziționate rapid și în siguranță prin plata cu card bancar,
+            procesată prin Stripe. Accesul la lecțiile premium este activat automat și instant,
+            astfel încât cursanții să poată începe imediat învățarea, fără timp de așteptare.
           </p>
         </div>
 
@@ -119,6 +124,7 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
       <h2 class="text-4xl font-bold mb-4">Ești gata să începi?</h2>
       <p class="text-lg opacity-90 mb-10">
         Descoperă programele noastre premium și începe transformarea ta în programare.
+        Acces instant după plata cu card bancar.
       </p>
 
       <a

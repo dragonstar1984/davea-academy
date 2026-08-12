@@ -20,8 +20,9 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
       <div class="bg-white shadow-2xl rounded-2xl p-10">
         <h2 class="text-3xl font-bold mb-4">Cum accesez cursurile după ce le cumpăr?</h2>
         <p class="text-gray-700 text-lg leading-relaxed">
-          După ce trimiți dovada plății și aceasta este confirmată, îți activăm manual accesul.
-          Cursul va apărea automat în secțiunea <strong>„Cursurile mele”</strong>.
+          Accesul la curs este activat <strong>instant</strong> după finalizarea plății cu card bancar.
+          Nu trebuie să trimiți dovezi sau emailuri — totul se întâmplă automat.
+          Cursul apare imediat în secțiunea <strong>„Cursurile mele”</strong>.
         </p>
       </div>
 
@@ -29,7 +30,7 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
       <div class="bg-white shadow-2xl rounded-2xl p-10">
         <h2 class="text-3xl font-bold mb-4">Cât timp am acces la cursuri?</h2>
         <p class="text-gray-700 text-lg leading-relaxed">
-          Accesul este <strong>pe viață</strong>. Odată activat, cursul rămâne al tău permanent,
+          Accesul este <strong>pe viață</strong>. Odată achiziționat, cursul rămâne permanent în contul tău,
           inclusiv toate actualizările viitoare.
         </p>
       </div>
@@ -39,7 +40,7 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
         <h2 class="text-3xl font-bold mb-4">Pot urmări lecțiile de pe telefon?</h2>
         <p class="text-gray-700 text-lg leading-relaxed">
           Da. Platforma este complet optimizată pentru mobil, tabletă și desktop,
-          astfel încât să poți învăța oriunde.
+          astfel încât să poți învăța oriunde și oricând.
         </p>
       </div>
 
@@ -52,22 +53,22 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
         </p>
       </div>
 
-      <!-- ITEM (MODIFICAT: fără Stripe) -->
+      <!-- ITEM (MODIFICAT: plata cu card bancar) -->
       <div class="bg-white shadow-2xl rounded-2xl p-10">
         <h2 class="text-3xl font-bold mb-4">Ce metode de plată acceptați?</h2>
         <p class="text-gray-700 text-lg leading-relaxed">
-          În prezent acceptăm <strong>plata prin transfer bancar</strong>.
-          După efectuarea plății, ne trimiți dovada pe email, iar noi îți activăm manual accesul.
-          Toate detaliile sunt disponibile în pagina <strong>„Cum funcționează”</strong>.
+          Acceptăm <strong>plata cu card bancar</strong> (Visa, Mastercard, Revolut, ING etc.),
+          procesată în siguranță prin Stripe — unul dintre cele mai sigure sisteme de plăți online.
+          Accesul la curs este activat automat și instant.
         </p>
       </div>
 
-      <!-- ITEM (MODIFICAT: se pot descărca) -->
+      <!-- ITEM -->
       <div class="bg-white shadow-2xl rounded-2xl p-10">
         <h2 class="text-3xl font-bold mb-4">Pot descărca lecțiile?</h2>
         <p class="text-gray-700 text-lg leading-relaxed">
-          Da. Lecțiile pot fi descărcate pentru vizionare offline, astfel încât să poți învăța oriunde,
-          chiar și fără conexiune la internet. Conținutul rămâne disponibil permanent în contul tău.
+          Da. Lecțiile pot fi descărcate pentru vizionare offline, astfel încât să poți învăța chiar și fără conexiune la internet.
+          Conținutul rămâne permanent disponibil în contul tău.
         </p>
       </div>
 
@@ -91,7 +92,7 @@ import PublicLayout from '@/Layouts/PublicLayout.vue';
           <a href="mailto:contact@davea.ro" class="text-indigo-600 hover:underline">
             contact@davea.ro
           </a>
-          sau telefonic la
+          sau telefonic / WhatsApp la
           <a href="tel:+40726600483" class="text-indigo-600 hover:underline">
             +40 726 600 483
           </a>.

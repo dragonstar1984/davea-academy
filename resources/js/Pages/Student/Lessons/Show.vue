@@ -4,11 +4,13 @@ import { Link } from '@inertiajs/vue3'
 const props = defineProps({
   course: Object,
   lesson: Object,
-  fileUrl: String
+  fileUrl: String,
+  hasAccess: Boolean   // 🔥 primit direct din controller
 })
 </script>
 
 <template>
+
   <!-- FUNDAL VIOLET PREMIUM -->
   <div class="min-h-screen bg-gradient-to-b from-purple-700 to-purple-900 py-20 px-4">
 
@@ -36,8 +38,25 @@ const props = defineProps({
         {{ lesson.description }}
       </p>
 
-      <!-- CONȚINUT LECȚIE -->
-      <div class="rounded-xl overflow-hidden shadow-xl bg-white">
+      <!-- 🔥 BLOCĂM ACCESUL LA LECȚII PREMIUM -->
+      <div v-if="!lesson.is_free && !hasAccess" class="text-center py-20">
+        <p class="text-gray-500 text-xl italic mb-6">
+          Această lecție este premium 🔒
+        </p>
+
+        <Link
+          :href="route('checkout.start', course.id)"
+          class="px-8 py-4 bg-yellow-600 text-white rounded-xl font-semibold shadow hover:bg-yellow-700 transition"
+        >
+          Cumpără cursul pentru acces complet
+        </Link>
+      </div>
+
+      <!-- CONȚINUT LECȚIE (doar dacă ai acces) -->
+      <div
+        v-else
+        class="rounded-xl overflow-hidden shadow-xl bg-white"
+      >
 
         <!-- TEXT -->
         <div
@@ -92,6 +111,6 @@ const props = defineProps({
       </div>
 
     </div>
-
   </div>
+
 </template>

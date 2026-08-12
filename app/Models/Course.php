@@ -26,17 +26,23 @@ class Course extends Model
         'image',
         'status',
 
-        // 🔥 Promo fields
+        // Promo fields
         'promo_percent',
         'promo_limit',
         'promo_used',
         'promo_expires_at',
+
+        // 🔥 FIX: acces premium
+        'is_paid',
     ];
 
     protected $casts = [
         'price' => 'decimal:2',
         'status' => 'string',
         'promo_expires_at' => 'datetime',
+
+        // 🔥 FIX: cast boolean
+        'is_paid' => 'boolean',
     ];
 
     /*
@@ -92,7 +98,6 @@ class Course extends Model
     |--------------------------------------------------------------------------
     */
 
-    // 🔥 Verifică dacă promoția este activă
     public function getIsPromoActiveAttribute()
     {
         if (!$this->promo_percent) return false;
@@ -108,13 +113,24 @@ class Course extends Model
         return true;
     }
 
-    // 🔥 Prețul redus
     public function getDiscountedPriceAttribute()
     {
-        if (!$this->is_promo_active) {
+        if (!$this->isPromoActive) {
             return $this->price;
         }
 
         return round($this->price - ($this->price * $this->promo_percent / 100), 2);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | ACCES PREMIUM
+    |--------------------------------------------------------------------------
+    */
+
+    // 🔥 optional, dar util
+    public function getIsPaidAttribute($value)
+    {
+        return (bool) $value;
     }
 }

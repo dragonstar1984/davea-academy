@@ -27,7 +27,7 @@ const defaultImages = [
 ]
 
 /** Statistici „avansate” bazate pe ce ai deja */
-const totalCourses = computed(() => startedCourses)
+const totalCourses = computed(() => myCourses.length)
 const totalLessons = computed(() => completedLessons)
 const totalProgressPercent = computed(() => {
     if (!startedCourses || !completedLessons) return 0
